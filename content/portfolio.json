@@ -8,8 +8,8 @@
     "availability": "available",
     "availabilityText": "Available for Work",
     "availabilityDesc": "Open to new projects and collaborations.",
+    "logoUpload": "assets/media/logos/keonlabs-futuristic-tech-wallpaper.png",
     "avatarUrl": "assets/media/profile/ke-avatar.png",
-    "avatarFile": "assets/media/profile/img-20260505-wa0016.jpg",
     "heroBgUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1400",
     "availBgUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800",
     "ctaBgUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
@@ -20,22 +20,6 @@
       "IoT & Embedded Systems"
     ]
   },
-  "showCertifications": true,
-  "certifications": [
-    {
-      "title": "Safegurding essentials ",
-      "issuer": "Kaya ",
-      "issueDate": "21st June, 2024",
-      "show": true,
-      "id": "cert1",
-      "expiryDate": "",
-      "description": "",
-      "image": "",
-      "credentialId": "",
-      "credentialUrl": "",
-      "skills": []
-    }
-  ],
   "stats": {
     "projects": "4",
     "rating": "4",
@@ -77,35 +61,16 @@
       "tag": "Web App",
       "img": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=600",
       "page": {
-        "showProjectPage": true,
-        "showCover": true,
-        "showTitle": true,
-        "showCategory": true,
-        "showMetadata": true,
-        "showLinks": true,
-        "showFeatures": true,
-        "showGallery": true,
-        "showVideos": true,
-        "showResources": true,
-        "showNextProject": true,
         "tagline": "arm Connect is an Android application that connects farmers, buyers, and agricultural service providers, making it easier to market produce, access farming resources, and grow agricultural businesses.",
-        "showTagline": true,
         "role": "Developer and Innovator ",
-        "showRole": true,
         "year": "2026",
-        "showYear": true,
         "status": "In development ",
-        "showStatus": true,
         "team": "solo",
-        "showTeam": true,
         "stack": "Mobile, networking,",
-        "showStack": true,
         "layout": "split",
         "accent": "#4f46e5",
         "ctaText": "Want something like this built?",
-        "showCTA": true,
         "liveDemoUrl": "https://www.google.com/?utm_source=chatgpt.com",
-        "showLiveDemo": true,
         "features": [
           {
             "title": "Farmer Registration",
@@ -113,32 +78,24 @@
             "show": true
           }
         ],
-        "galleryFiles": [
-          "assets/media/project-galleries/screenshot-2026-10-20-110852-1.png",
-          "assets/media/project-galleries/screenshot-2026-10-21-012143-1.png"
-        ],
         "videos": [
           {
             "title": "Farm Connect demo video ",
-            "url": "https://www.youtube.com/watch?v=e2rC-zisilA",
-            "show": true
+            "url": "https://www.youtube.com/watch?v=e2rC-zisilA"
           },
           {
             "title": "Product ",
-            "url": "https://youtu.be/1bAxYmFpIiU",
-            "show": true
+            "url": "https://youtu.be/1bAxYmFpIiU"
           }
         ],
         "demos": [
           {
             "label": "Flutter ",
-            "url": "https://flutter.dev/",
-            "show": true
+            "url": "https://flutter.dev/"
           },
           {
             "label": "Android Studio",
-            "url": "https://developer.android.com/studio",
-            "show": true
+            "url": "https://developer.android.com/studio"
           }
         ],
         "sections": [
@@ -181,28 +138,9 @@
       "tag": "Web App",
       "img": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=600",
       "page": {
-        "showProjectPage": false,
-        "showCover": false,
-        "showTitle": false,
-        "showCategory": false,
-        "showMetadata": false,
-        "showLinks": false,
-        "showFeatures": false,
-        "showGallery": false,
-        "showVideos": false,
-        "showResources": false,
-        "showNextProject": false,
-        "showTagline": false,
-        "showRole": false,
-        "showYear": false,
-        "showStatus": false,
-        "showTeam": false,
-        "showStack": false,
         "layout": "story",
         "accent": "#4f46e5",
         "ctaText": "Want something like this built?",
-        "showCTA": false,
-        "showLiveDemo": false,
         "sections": [
           {
             "id": "s1",
@@ -235,28 +173,9 @@
       "tag": "C++",
       "img": "https://images.unsplash.com/photo-1556742049-0a670fc8a5d7?auto=format&fit=crop&q=80&w=600",
       "page": {
-        "showProjectPage": true,
-        "showCover": true,
-        "showTitle": true,
-        "showCategory": true,
-        "showMetadata": true,
-        "showLinks": true,
-        "showFeatures": true,
-        "showGallery": true,
-        "showVideos": true,
-        "showResources": true,
-        "showNextProject": true,
-        "showTagline": true,
-        "showRole": true,
-        "showYear": true,
-        "showStatus": true,
-        "showTeam": true,
-        "showStack": true,
         "layout": "story",
         "accent": "#4f46e5",
         "ctaText": "Want something like this built?",
-        "showCTA": true,
-        "showLiveDemo": true,
         "sections": [
           {
             "id": "s1",
@@ -289,28 +208,9 @@
       "tag": "Computer Graphics",
       "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600",
       "page": {
-        "showProjectPage": true,
-        "showCover": true,
-        "showTitle": true,
-        "showCategory": true,
-        "showMetadata": true,
-        "showLinks": true,
-        "showFeatures": true,
-        "showGallery": true,
-        "showVideos": true,
-        "showResources": true,
-        "showNextProject": true,
-        "showTagline": false,
-        "showRole": false,
-        "showYear": false,
-        "showStatus": false,
-        "showTeam": false,
-        "showStack": false,
         "layout": "story",
         "accent": "#4f46e5",
         "ctaText": "Want something like this built?",
-        "showCTA": false,
-        "showLiveDemo": false,
         "sections": [
           {
             "id": "s1",
@@ -332,6 +232,57 @@
             "id": "s4",
             "title": "What I learned",
             "show": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "KeonEdu Lab Tutoring system",
+      "desc": "Zambia Tutor LMS is more than a tutoring platform. It is an intelligent learning and academic support system designed to help learners identify their weaknesses, understand difficult concepts, track their progress and improve their academic performance. By connecting learners with tutors, personalised learning resources and targeted academic support, it transforms learning from simply completing lessons into achieving real understanding and measurable improvement.",
+      "tag": "Education Technology ",
+      "imgUpload": "assets/media/project-covers/keonedu-labs-learn-smarter-achieve-more.png",
+      "page": {
+        "tagline": "KeonEdu Labs Tutoring System is an intelligent EdTech platform that connects learners with tutors, identifies academic weaknesses, provides personalised learning support, tracks performance and promotes continuous academic improvement.",
+        "role": "Developer ",
+        "year": "2025- present ",
+        "status": "Functional prototype undergoing active developmen",
+        "team": "Solo",
+        "stack": "Frontend\tHTML5, CSS3, JavaScript ,Backend\tPHP 8+ Database\tMySQL Database, connectivity\tPHP & PDO, UI Icons\tBootstrap Icons Data visualisation\tChart.js AI integration\tAnthropic Claude API Progressive Web App\tPWA, Service Workers Notifications\tAfrica's Talking SMS, WhatsApp Cloud API Payment integration\tFlutterwave API Development environment\tXAMPP, Apache, phpMyAdmin",
+        "layout": "Story ",
+        "accent": "#6D28D9",
+        "ctaText": "Explore how KeonEdu Labs is rethinking academic support through personalised learning, intelligent performance tracking and meaningful tutor-learner connections. The journey is still evolving, but the vision is clear: turning learning challenges into opportunities for growth.\n\nExplore the Project · Experience the System",
+        "features": [
+          {
+            "title": "Personalised Learning Management",
+            "text": "Subject-based learning with notes, study materials and educational resources.",
+            "show": true
+          },
+          {
+            "title": "Online Assessments & Quizzes",
+            "text": "Timed quizzes, online examinations, assignments and performance evaluation.",
+            "show": true
+          },
+          {
+            "title": "Academic Performance Tracking",
+            "text": "Learner progress reports, grades, learning analytics and performance monitoring.",
+            "show": true
+          }
+        ],
+        "galleryUploads": [
+          "assets/media/project-galleries/screenshot-2026-11-17-004241.png",
+          "assets/media/project-galleries/screenshot-2026-12-03-214618.png",
+          "assets/media/project-galleries/screenshot-2026-12-03-214630.png",
+          "assets/media/project-galleries/screenshot-2026-12-03-214651.png",
+          "assets/media/project-galleries/screenshot-2026-12-03-214716.png",
+          "assets/media/project-galleries/screenshot-2026-12-03-214727.png",
+          "assets/media/project-galleries/screenshot-2026-12-03-214753.png",
+          "assets/media/project-galleries/screenshot-2026-12-03-214826.png",
+          "assets/media/project-galleries/screenshot-2026-12-03-214853.png",
+          "assets/media/project-galleries/screenshot-2026-12-03-214907-1.png"
+        ],
+        "videos": [
+          {
+            "title": "Landing page "
           }
         ]
       }
