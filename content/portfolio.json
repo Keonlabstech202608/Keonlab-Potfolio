@@ -21,7 +21,7 @@
     ]
   },
   "stats": {
-    "projects": "4",
+    "projects": "5",
     "rating": "4",
     "delivery": "BSc",
     "satisfaction": "ZM"
@@ -61,10 +61,10 @@
       "tag": "Web App",
       "img": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=600",
       "page": {
-        "tagline": "arm Connect is an Android application that connects farmers, buyers, and agricultural service providers, making it easier to market produce, access farming resources, and grow agricultural businesses.",
-        "role": "Developer and Innovator ",
+        "tagline": "Farm Connect is an Android application that connects farmers, buyers, and agricultural service providers, making it easier to market produce, access farming resources, and grow agricultural businesses.",
+        "role": "Developer and Innovator",
         "year": "2026",
-        "status": "In development ",
+        "status": "In development",
         "team": "solo",
         "stack": "Mobile, networking,",
         "layout": "split",
@@ -126,7 +126,8 @@
           {
             "title": "Acknoledgment ",
             "body": "Acknoledge the people who made it posible for you to develop this , sponsors, supporter and knowledger and dea contributors ",
-            "show": true
+            "show": true,
+            "id": "s5"
           }
         ]
       }
@@ -239,16 +240,16 @@
     {
       "title": "KeonEdu Lab Tutoring system",
       "desc": "Zambia Tutor LMS is more than a tutoring platform. It is an intelligent learning and academic support system designed to help learners identify their weaknesses, understand difficult concepts, track their progress and improve their academic performance. By connecting learners with tutors, personalised learning resources and targeted academic support, it transforms learning from simply completing lessons into achieving real understanding and measurable improvement.",
-      "tag": "Education Technology ",
+      "tag": "Education Technology",
       "imgUpload": "assets/media/project-covers/keonedu-labs-learn-smarter-achieve-more.png",
       "page": {
         "tagline": "KeonEdu Labs Tutoring System is an intelligent EdTech platform that connects learners with tutors, identifies academic weaknesses, provides personalised learning support, tracks performance and promotes continuous academic improvement.",
-        "role": "Developer ",
-        "year": "2025- present ",
+        "role": "Developer",
+        "year": "2025- present",
         "status": "Functional prototype undergoing active developmen",
         "team": "Solo",
         "stack": "Frontend\tHTML5, CSS3, JavaScript ,Backend\tPHP 8+ Database\tMySQL Database, connectivity\tPHP & PDO, UI Icons\tBootstrap Icons Data visualisation\tChart.js AI integration\tAnthropic Claude API Progressive Web App\tPWA, Service Workers Notifications\tAfrica's Talking SMS, WhatsApp Cloud API Payment integration\tFlutterwave API Development environment\tXAMPP, Apache, phpMyAdmin",
-        "layout": "Story ",
+        "layout": "Story",
         "accent": "#6D28D9",
         "ctaText": "Explore how KeonEdu Labs is rethinking academic support through personalised learning, intelligent performance tracking and meaningful tutor-learner connections. The journey is still evolving, but the vision is clear: turning learning challenges into opportunities for growth.\n\nExplore the Project · Experience the System",
         "features": [
@@ -280,12 +281,9 @@
           "assets/media/project-galleries/screenshot-2026-12-03-214853.png",
           "assets/media/project-galleries/screenshot-2026-12-03-214907-1.png"
         ],
-        "videos": [
-          {
-            "title": "Landing page "
-          }
-        ]
-      }
+        "videos": []
+      },
+      "id": "p5"
     }
   ],
   "services": [
