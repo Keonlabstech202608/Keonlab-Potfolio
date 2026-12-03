@@ -26,7 +26,14 @@
       "title": "Safegurding essentials ",
       "issuer": "Kaya ",
       "issueDate": "21st June, 2024",
-      "show": true
+      "show": true,
+      "id": "cert1",
+      "expiryDate": "",
+      "description": "",
+      "image": "",
+      "credentialId": "",
+      "credentialUrl": "",
+      "skills": []
     }
   ],
   "stats": {
