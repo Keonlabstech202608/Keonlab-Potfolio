@@ -1735,7 +1735,7 @@
       if (value && typeof value === 'object') return String(value.url || value.src || value.path || value.value || '').trim();
       return '';
     };
-    const projectImage = project => imageString(project && (project.imgFile || project.img || project.image || project.coverImage || project.thumbnail));
+    const projectImage = project => imageString(project && (project.imgUpload || project.imgFile || project.img || project.image || project.coverImage || project.thumbnail));
     const certificateImage = cert => imageString(cert && (cert.thumbnailFile || cert.thumbnail || cert.image || cert.certificateImage));
     const cssImageUrl = value => { const url = safeImageUrl(value); return url ? `url("${url.replace(/["\\]/g, '')}")` : ''; };
     const safeUrl = value => {
@@ -1768,12 +1768,15 @@
       g.tagline = g.tagline || ''; g.role = g.role || ''; g.year = g.year || '';
       g.status = g.status || ''; g.team = g.team || '';
       g.features = Array.isArray(g.features) ? g.features : [];
-      g.stack = g.stack || ''; g.layout = g.layout === 'split' ? 'split' : 'story';
+      g.stack = g.stack || ''; g.layout = String(g.layout || '').trim().toLowerCase() === 'split' ? 'split' : 'story';
       g.accent = g.accent || '#4f46e5';
       g.ctaText = g.ctaText || 'Want something like this built?';
       g.links = Array.isArray(g.links) ? g.links : [];
       g.gallery = Array.isArray(g.gallery) ? g.gallery : [];
+      const uploadedGallery = Array.isArray(g.galleryUploads) ? g.galleryUploads.map(imageString).filter(Boolean) : [];
+      g.gallery = [...new Set([...g.gallery.map(imageString).filter(Boolean), ...uploadedGallery])];
       g.videos = Array.isArray(g.videos) ? g.videos : [];
+      g.videos = g.videos.filter(v => v && (imageString(v.upload || v.file) || String(v.url || '').trim()));
       g.demos = Array.isArray(g.demos) ? g.demos : [];
       g.liveDemoUrl = g.liveDemoUrl || '';
       if (!Array.isArray(g.sections)) g.sections = [
@@ -1851,8 +1854,17 @@
           <div class="pj-story-gallery-window"><div class="pj-story-gallery-track">${g.gallery.map((src, k) => `<figure class="pj-story-slide"><button type="button" class="pj-story-image" data-lb="${k}" aria-label="Open story image ${k + 1} full size"><img src="${e(safeImageUrl(src))}" alt="${e(p.title)} — story image ${k + 1}" loading="lazy"></button>${own ? `<button type="button" class="pj-story-remove" data-delgal="${k}" aria-label="Remove image">Remove</button>` : ''}</figure>`).join('')}</div></div>
           ${g.gallery.length > 1 ? `<div class="pj-story-controls"><button type="button" data-story-prev aria-label="Previous story image">&larr;</button><span data-story-count>1 / ${g.gallery.length}</span><button type="button" data-story-next aria-label="Next story image">&rarr;</button></div><div class="pj-story-dots">${g.gallery.map((_,k)=>`<button type="button" data-story-dot="${k}" aria-label="Show story image ${k+1}" class="${k===0?'active':''}"></button>`).join('')}</div>` : ''}
         </div>` : (own ? `<p class="pj-empty pj-story-gallery-empty">Add project images above. They will appear as slides inside the project story.</p>` : '');
-      const videoUrl = u => { const raw = String(u || '').trim(); const yt = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i); if (yt) return 'https://www.youtube-nocookie.com/embed/' + yt[1]; const vm = raw.match(/vimeo\.com\/(?:video\/)?(\d+)/i); if (vm) return 'https://player.vimeo.com/video/' + vm[1]; return /^(https?:\/\/).+\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(raw) ? safeUrl(raw) : ''; };
-      const videosHTML = g.videos.length ? `<section class="pj-sec" id="pj-videos" data-spy data-label="Video demonstrations"><h2>Video demonstrations</h2><div class="pj-video-grid">${g.videos.map((v,k) => { const embed = videoUrl(v.url); return `<article class="pj-video-card"><div class="pj-video-frame">${embed ? ( /\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(v.url) ? `<video controls preload="metadata" src="${e(embed)}"></video>` : `<iframe src="${e(embed)}" title="${e(v.title || p.title + ' demonstration')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`) : `<a href="${e(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">Watch demonstration ↗</a>`}</div><h3>${e(v.title || 'Project demonstration')}</h3>${own ? `<button type="button" class="pj-media-remove" data-delvideo="${k}">Remove video</button>` : ''}</article>`; }).join('')}</div></section>` : (own ? `<section class="pj-sec" id="pj-videos" data-spy data-label="Video demonstrations"><h2>Video demonstrations</h2><p class="pj-empty">Add YouTube, Vimeo or hosted MP4/WebM URLs in the editor above.</p></section>` : '');
+      const videoUrl = u => {
+        const raw = String(u || '').trim();
+        const yt = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+        if (yt) return 'https://www.youtube-nocookie.com/embed/' + yt[1];
+        const vm = raw.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+        if (vm) return 'https://player.vimeo.com/video/' + vm[1];
+        if (/^https:\/\//i.test(raw) && /\.(mp4|webm|ogg|mov)(?:[?#].*)?$/i.test(raw)) return safeUrl(raw);
+        if (!/^https?:/i.test(raw) && !raw.startsWith('/') && !raw.split('/').includes('..') && /^[A-Za-z0-9._~!@%+=,-]+(?:\/[A-Za-z0-9._~!@%+=,-]+)*\.(mp4|webm|ogg|mov)$/i.test(raw)) return raw;
+        return '';
+      };
+      const videosHTML = g.videos.length ? `<section class="pj-sec" id="pj-videos" data-spy data-label="Video demonstrations"><h2>Video demonstrations</h2><div class="pj-video-grid">${g.videos.map((v,k) => { const source = imageString(v.upload || v.file) || String(v.url || '').trim(); const embed = videoUrl(source); const isFile = /\.(mp4|webm|ogg|mov)(?:[?#].*)?$/i.test(source); return `<article class="pj-video-card"><div class="pj-video-frame">${embed ? (isFile ? `<video controls preload="metadata" src="${e(embed)}"></video>` : `<iframe src="${e(embed)}" title="${e(v.title || p.title + ' demonstration')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`) : `<a href="${e(safeUrl(source))}" target="_blank" rel="noopener noreferrer">Watch demonstration ↗</a>`}</div><h3>${e(v.title || 'Project demonstration')}</h3>${own ? `<button type="button" class="pj-media-remove" data-delvideo="${k}">Remove video</button>` : ''}</article>`; }).join('')}</div></section>` : (own ? `<section class="pj-sec" id="pj-videos" data-spy data-label="Video demonstrations"><h2>Video demonstrations</h2><p class="pj-empty">Add YouTube, Vimeo or uploaded MP4/WebM video files.</p></section>` : '');
       const demosHTML = g.demos.length ? `<section class="pj-sec" id="pj-demos" data-spy data-label="Demonstrations and resources"><h2>Demonstrations and resources</h2><div class="pj-resource-list">${g.demos.map(d => `<a href="${e(safeUrl(d.url))}" target="_blank" rel="noopener noreferrer">${e(d.label)} <span>↗</span></a>`).join('')}</div></section>` : (own ? `<section class="pj-sec" id="pj-demos" data-spy data-label="Demonstrations and resources"><h2>Demonstrations and resources</h2><p class="pj-empty">Add presentation links, walkthrough documents, repositories or other demonstration resources in the editor above.</p></section>` : '');
       const liveDemoHTML = g.liveDemoUrl ? `<a class="pj-live-demo" href="${e(safeUrl(g.liveDemoUrl))}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open live demo</a>` : (own ? `<span class="pj-live-demo pj-live-demo-empty">Live demo URL not set</span>` : '');
       const tocItems = secs.slice(0, 1).map(x => ['pj-s-' + x.id, x.title])
@@ -2009,19 +2021,36 @@
 
       if (content.profile) {
         const profile = content.profile;
-        for (const [fileKey, urlKey] of [['logoFile','logoUrl'],['avatarFile','avatarUrl'],['heroBgFile','heroBgUrl'],['availBgFile','availBgUrl'],['ctaBgFile','ctaBgUrl']]) {
+        for (const [fileKey, urlKey] of [['logoUpload','logoUrl'],['logoFile','logoUrl'],['avatarUpload','avatarUrl'],['avatarFile','avatarUrl'],['heroBgUpload','heroBgUrl'],['heroBgFile','heroBgUrl'],['availabilityBgUpload','availBgUrl'],['availBgFile','availBgUrl'],['contactBgUpload','ctaBgUrl'],['ctaBgFile','ctaBgUrl']]) {
           const uploaded = imageString(profile[fileKey]);
           if (uploaded) profile[urlKey] = uploaded;
         }
       }
-      if (Array.isArray(content.projects)) content.projects.forEach(project => {
-        const uploaded = imageString(project.imgFile);
-        if (uploaded) project.img = uploaded;
-        if (project.page && Array.isArray(project.page.galleryFiles)) {
-          const files = project.page.galleryFiles.map(imageString).filter(Boolean);
-          project.page.gallery = [...(Array.isArray(project.page.gallery) ? project.page.gallery : []), ...files];
-        }
-      });
+      if (Array.isArray(content.projects)) {
+        const usedIds = new Set();
+        content.projects.forEach((project, index) => {
+          if (!project || typeof project !== 'object') return;
+          const uploaded = imageString(project.imgUpload || project.imgFile);
+          if (uploaded) project.img = uploaded;
+          if (!String(project.id || '').trim()) {
+            const base = String(project.title || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `project-${index + 1}`;
+            let id = base, suffix = 2;
+            while (usedIds.has(id)) id = `${base}-${suffix++}`;
+            project.id = id;
+          }
+          let id = String(project.id).trim();
+          if (usedIds.has(id)) { let suffix = 2; while (usedIds.has(`${id}-${suffix}`)) suffix++; project.id = `${id}-${suffix}`; id = project.id; }
+          usedIds.add(id);
+          if (!project.page || typeof project.page !== 'object') project.page = {};
+          const page = project.page;
+          const galleryFiles = [
+            ...(Array.isArray(page.galleryFiles) ? page.galleryFiles : []),
+            ...(Array.isArray(page.galleryUploads) ? page.galleryUploads : [])
+          ].map(imageString).filter(Boolean);
+          page.gallery = [...new Set([...(Array.isArray(page.gallery) ? page.gallery.map(imageString).filter(Boolean) : []), ...galleryFiles])];
+          page.videos = Array.isArray(page.videos) ? page.videos.filter(v => v && (imageString(v.upload || v.file) || String(v.url || '').trim())) : [];
+        });
+      }
       if (Array.isArray(content.certifications)) content.certifications.forEach(cert => {
         const uploaded = imageString(cert.thumbnailFile);
         if (uploaded) cert.thumbnail = uploaded;
@@ -2288,7 +2317,7 @@
       grid.innerHTML = state.projects.map((p, index) => `
         <button type="button" data-project-index="${index}" class="custom-card-style text-left overflow-hidden hover:border-indigo-400 transition transform hover:-translate-y-1 cursor-pointer group flex flex-col justify-between">
           <div class="h-36 overflow-hidden relative bg-slate-100 border-b border-slate-100">
-            <img src="${escapeHTML(safeImageUrl(projectImage(p)))}" alt="${escapeHTML(p.title)} project preview" loading="eager" decoding="async" onerror="this.onerror=null;this.remove();this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-95 group-hover:opacity-100">
+            ${projectImage(p) ? `<img src="${escapeHTML(safeImageUrl(projectImage(p)))}" alt="${escapeHTML(p.title)} project preview" loading="${index === 0 ? 'eager' : 'lazy'}" fetchpriority="${index === 0 ? 'high' : 'auto'}" decoding="async" onerror="this.onerror=null;this.remove()" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-95 group-hover:opacity-100">` : `<div class="w-full h-full flex items-center justify-center text-slate-400 text-xs">Project preview</div>`}
           </div>
           <div class="p-4 w-full">
             <h4 class="font-bold text-slate-900 text-sm">${escapeHTML(p.title)}</h4>
